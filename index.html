@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>神明不在家</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="author" content="HugoUno">
+<meta name="copyright" content="© 2026 HugoUno。保留所有權利。">
+<meta name="theme-color" content="#0a0303">
+<meta name="description" content="神桌的紅燈熄了，不要動。免費的台灣民俗恐怖遊戲，打開瀏覽器就能玩，大約 8 分鐘。內有突然的聲音和驚嚇畫面。">
+<link rel="canonical" href="https://hugouno.github.io/gods-away/">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="神明不在家">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://hugouno.github.io/gods-away/">
+<meta property="og:title" content="神明不在家：神桌的紅燈熄了，不要動">
+<meta property="og:description" content="免費的台灣民俗恐怖遊戲，打開瀏覽器就能玩，大約 8 分鐘。內有突然的聲音和驚嚇畫面。">
+<meta property="og:image" content="https://hugouno.github.io/gods-away/assets/img/cover.jpg?v=3f9fabe6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://gods-away.pages.dev" crossorigin>
+<link rel="preload" href="https://gods-away.pages.dev/a/0d12d010b3/font/kai.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="game.css?v=7d2ccf7d">
+<link rel="modulepreload" href="three.js">
+<link rel="modulepreload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.169.0/three.module.min.js" crossorigin>
+</head>
+<body>
+<canvas id="c" aria-label="遊戲畫面"></canvas>
+<div id="ui"></div>
+<p id="boot" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1em;margin:0;color:#a3917f;font:17px/1.6 serif;text-align:center">載入中　Loading</p>
+<script>
+(function () {
+var b = document.getElementById('boot'), k = 'gods-away.boot', told = {}, spare = 0;
+function tell(what, title) { try { if (told[what] || location.hostname !== 'hugouno.github.io' || navigator.webdriver || location.hash === '#nocount' || localStorage.getItem('nocount')) return; told[what] = 1; navigator.sendBeacon('https://paper-army.goatcounter.com/count?e=true&p=gods-away-' + what + '&t=' + encodeURIComponent('神明不在家：' + title) + '&s=' + screen.width + '&rnd=' + Math.random().toString(36).slice(2, 7)); } catch (e) {} }
+function second() { spare = 1; tell('spare', '3D 程式庫沒有來，改用備用檔'); var s = document.createElement('script'); s.type = 'module'; s.src = 'spare.js'; s.onerror = function () { window.__bad(); }; document.body.appendChild(s); }
+function got(name) { return performance.getEntriesByType('resource').some(function (e) { return e.name.indexOf(name) > 0; }); }
+window.__bad = function (slow, old) {
+if (!document.getElementById('boot') || b.getAttribute('data-old') || slow && b.querySelector('button')) return;
+if (old) { b.setAttribute('data-old', 1); tell('oldbrowser', '瀏覽器太舊，打不開'); b.innerHTML = '這個瀏覽器太舊了。<br>請更新手機的系統，或用新版的 Chrome 打開。<br>This browser is too old. Please update your phone,<br>or open this page in a new version of Chrome.'; return; }
+if (!slow && !spare) return second();
+var n = 9; try { n = +sessionStorage.getItem(k) || 0; if (!slow) sessionStorage.setItem(k, n + 1); } catch (e) {}
+if (!slow && n < 2) { addEventListener('online', function () { location.reload(); }); if (navigator.onLine) setTimeout(function () { location.reload(); }, 1500); return; }
+tell(slow ? 'slowload' : 'badload', slow ? '載入超過 20 秒' : '載入失敗');
+b.innerHTML = (slow ? '網路很慢，還在載入。<br>Slow network. Still loading.' : '載入失敗，網路好像斷了。<br>Loading failed. The network may be down.') + '<button type="button" onclick="location.reload()">重新整理　Reload</button>';
+};
+setTimeout(function () { if (!spare && document.getElementById('boot') && got('/game.js') && !got('/three.module')) second(); }, 12000);
+setTimeout(function () { window.__bad(true); }, 20000);
+addEventListener('error', function (e) { if (/SyntaxError|Unexpected token/.test(e.message || '')) window.__bad(false, true); });
+})();
+</script>
+<script nomodule>window.__bad(false, true);</script>
+<noscript>這個遊戲需要 JavaScript。This game needs JavaScript.</noscript>
+<script type="module" onerror="__bad()" src="game.js?v=7666eda5"></script>
+</body>
+</html>
